@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Malam Lentera</title>
+<meta name="theme-color" content="#171329">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<button class="music" id="music" aria-label="Putar atau jeda musik" hidden>♪</button>
+<div id="toast" role="status"></div>
+
+<main>
+  <section class="scene" id="s0"><div class="in">
+    <p class="small">psst, sini deh 🤫</p>
+    <h1 id="title"></h1>
+    <p class="sub" id="sub"></p>
+    <button class="btn" id="start"></button>
+    <p class="small tap">(iseng ketuk hurufnya atau balon-balon itu, coba deh)</p>
+  </div></section>
+
+  <section class="scene" id="s1"><div class="in">
+    <h2 id="wTitle">Buat satu permohonan</h2>
+    <p class="small" id="wHint">Tulis harapanmu, nanti kuterbangkan jadi bintang.</p>
+    <div class="wishbox" id="wishBox">
+      <textarea id="wishIn" maxlength="90" rows="3" placeholder="Aku berharap..." aria-label="Tulis permohonanmu"></textarea>
+      <button class="btn" id="sendWish">Terbangkan ke langit</button>
+      <button class="link" id="silent">Aku wish dalam hati aja</button>
+    </div>
+    <p class="wish" id="wish" hidden></p>
+    <button class="btn" id="toLanterns" data-next hidden>Lihat langit</button>
+  </div></section>
+
+  <section class="scene" id="s2"><div class="in wide">
+    <h2>Langit penuh kenangan</h2>
+    <p class="small" id="lnHint"></p>
+    <div class="lanterns" id="lanterns"></div>
+    <button class="btn" id="toScratch" data-next hidden>Satu kejutan lagi</button>
+  </div></section>
+
+  <section class="scene" id="s3"><div class="in">
+    <h2>Kartu rahasia</h2>
+    <p class="small">Gosok kartunya dengan jarimu</p>
+    <div class="scratchbox">
+      <div class="prize"><p class="small">hadiah untukmu</p><p class="amt" id="amt"></p><p class="pn" id="pn"></p></div>
+      <canvas id="scratch"></canvas>
+    </div>
+    <button class="link" id="skip">Buka langsung</button>
+    <div class="claims" id="claims">
+      <button class="btn dana" data-k="dana">Klaim lewat DANA</button>
+      <button class="link" data-next>Lanjut</button>
+    </div>
+  </div></section>
+
+  <section class="scene" id="s4"><div class="in">
+    <p class="small" id="fFrom"></p>
+    <h2 class="fin" id="fTitle"></h2>
+    <p class="name" id="fName"></p>
+    <p class="msg" id="fMsg"></p>
+    <p class="wishnote" id="fWish" hidden></p>
+    <button class="btn" id="replay">Ulangi dari awal</button>
+  </div></section>
+</main>
+
+<div class="modal" id="card" aria-hidden="true"><div class="cardbox" role="dialog" aria-modal="true">
+  <img id="cImg" alt="">
+  <video id="cVid" muted loop playsinline preload="none" hidden></video>
+  <canvas id="cArt" width="480" height="576" hidden></canvas>
+  <p class="cap" id="cCap"></p>
+  <p class="cmsg" id="cMsg"></p>
+  <button class="btn" id="cClose">Tutup</button>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
